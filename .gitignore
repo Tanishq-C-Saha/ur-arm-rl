@@ -58,6 +58,13 @@ _build
 **/logs/*
 **/recordings/*
 
+# PyTorch checkpoints (also covered by **/logs/* above, listed explicitly for clarity)
+*.pt
+*.pth
+
+# TensorBoard event files
+events.out.tfevents.*
+
 # Pre-Trained Checkpoints
 /.pretrained_checkpoints/
 

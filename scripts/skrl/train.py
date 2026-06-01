@@ -223,7 +223,25 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 
     # configure and instantiate the skrl runner
     # https://skrl.readthedocs.io/en/latest/api/utils/runner.html
-    runner = Runner(env, agent_cfg)
+    # --- debug: inspect observation space skrl will read ---
+    print("=== DEBUG obs space ===")
+    print("env.observation_space:", env.observation_space)
+    print("env.num_obs / single:", getattr(env, "num_obs", "n/a"))
+    try:
+        import torch
+        o, _ = env.reset()
+        print("reset obs type:", type(o))
+        if isinstance(o, dict):
+            for k, v in o.items():
+                print(f"  '{k}':", getattr(v, "shape", v))
+        else:
+            print("  shape:", getattr(o, "shape", o))
+    except Exception as e:
+        print("reset failed:", repr(e))
+    print("=== END DEBUG ===")
+
+    runner = Runner(env, agent_cfg)   # existing line
+
 
     # load checkpoint (if specified)
     if resume_path:
